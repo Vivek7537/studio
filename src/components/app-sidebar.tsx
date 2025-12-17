@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
+import Link from 'next/link';
 
 const AppSidebar = () => {
   const { user, logout, role } = useAuth();
@@ -55,13 +56,14 @@ const AppSidebar = () => {
               item.roles.includes(role) && (
                 <SidebarMenuItem key={item.label}>
                   <SidebarMenuButton
-                    href={item.href}
                     asChild
                     className="text-sidebar-foreground/80 hover:text-sidebar-foreground"
                     // Implement active state detection
                   >
-                    <item.icon />
-                    <span>{item.label}</span>
+                    <Link href={item.href}>
+                      <item.icon />
+                      <span>{item.label}</span>
+                    </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               )
@@ -76,8 +78,10 @@ const AppSidebar = () => {
               className="text-sidebar-foreground/80 hover:text-sidebar-foreground"
               onClick={logout}
             >
-              <LogOut />
-              <span>Logout</span>
+              <button>
+                <LogOut />
+                <span>Logout</span>
+              </button>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
